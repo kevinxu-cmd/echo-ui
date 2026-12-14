@@ -28,7 +28,7 @@ export function AuthCard({ children }: { children: ReactNode }) {
         <header className="flex flex-col items-start gap-[4px] self-start">
           <EchoLogo />
           <p className="font-body text-small font-medium leading-[18px] tracking-body text-[var(--text-primary)]">
-            Reliable AI behavior. Transparent by Design.
+            Build, run, and review AI agents.
           </p>
         </header>
         <div className="mx-auto flex w-full max-w-[400px] flex-col items-start gap-[16px]">
