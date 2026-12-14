@@ -15,5 +15,5 @@ onMounted(() => {
 </script>
 
 <noscript>
-  <meta http-equiv="refresh" content="0;url=/components/">
+  <meta http-equiv="refresh" content="0;url=components/">
 </noscript>

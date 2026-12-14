@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { withBase } from "vitepress";
 import { computed, onMounted, ref } from "vue";
 
 import index from "../../../.generated/index.json";
@@ -73,7 +74,7 @@ const initials = (title: string) =>
 
     <ul class="component-grid__cards">
       <li v-for="c in shown" :key="c.slug">
-        <a :href="c.link" class="component-card">
+        <a :href="withBase(c.link)" class="component-card">
           <div class="component-card__preview">
             <StoryThumb v-if="c.thumbnail" :file="c.thumbnail.file" :story="c.thumbnail.story" />
             <div v-else class="component-card__placeholder" aria-hidden="true">

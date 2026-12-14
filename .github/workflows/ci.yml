@@ -5,9 +5,16 @@ on:
     branches: [main]
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   check:
     runs-on: ubuntu-latest
+    env:
+      # GitHub Pages serves a project site under /<repo>/; every build checks that layout.
+      DOCS_BASE: /${{ github.event.repository.name }}/
+      DOCS_STORYBOOK: "1"
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -21,10 +28,32 @@ jobs:
       - run: npm run typecheck
       - run: npm run lint
       - run: npm test
-      - run: npm run build-storybook
       - run: npm ci
         working-directory: docs
       - run: npm test
         working-directory: docs
       - run: npm run build
         working-directory: docs
+      # Storybook ships inside the site, at /storybook/; the docs build empties dist first.
+      - run: npm run build-storybook -- -o docs/.vitepress/dist/storybook
+      - if: github.event_name == 'push'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: docs/.vitepress/dist
+
+  deploy:
+    if: github.event_name == 'push'
+    needs: check
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

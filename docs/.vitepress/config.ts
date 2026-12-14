@@ -28,6 +28,8 @@ function watchGenerated() {
 
 export default defineConfig({
   title: "Echo UI",
+  // GitHub Pages serves the site under /echo-ui/; DOCS_BASE says so at build time.
+  base: process.env.DOCS_BASE || "/",
   description: "Echo UI, an open-source design system: tokens, components, and live examples.",
   srcDir: "content",
   cleanUrls: true,
@@ -65,7 +67,11 @@ export default defineConfig({
     logo: { light: "/echo-mark-light.svg", dark: "/echo-mark-dark.svg", alt: "" },
     siteTitle: "Echo UI",
 
-    nav: [{ text: "Component Library", link: "/components/", activeMatch: "^/components/" }],
+    nav: [
+      { text: "Component Library", link: "/components/", activeMatch: "^/components/" },
+      // A separate app, deployed beside the site: `target` makes this a full page load, not a route.
+      ...(process.env.DOCS_STORYBOOK ? [{ text: "Storybook", link: "/storybook/", target: "_self" }] : []),
+    ],
 
     sidebar: {
       "/components/": [

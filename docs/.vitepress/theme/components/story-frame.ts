@@ -1,4 +1,4 @@
-import { useData } from "vitepress";
+import { useData, withBase } from "vitepress";
 import { onBeforeUnmount, onMounted, ref, watch, type Ref } from "vue";
 
 /**
@@ -70,7 +70,7 @@ export function useStoryFrame(
   }
 
   function start() {
-    src.value = `/components/embed/?${new URLSearchParams({ ...query(), theme: theme() })}`;
+    src.value = withBase(`/components/embed/?${new URLSearchParams({ ...query(), theme: theme() })}`);
     status.value = "loading";
     armTimeout(LOAD_TIMEOUT_MS);
   }

@@ -1,9 +1,11 @@
 <script setup lang="ts">
+import { withBase } from "vitepress";
+
 defineProps<{ tag: { slug: string; title: string } }>();
 </script>
 
 <template>
-  <a class="component-tag" :href="`/components/?tag=${tag.slug}`">{{ tag.title }}</a>
+  <a class="component-tag" :href="withBase(`/components/?tag=${tag.slug}`)">{{ tag.title }}</a>
 </template>
 
 <style scoped>

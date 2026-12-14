@@ -4,6 +4,8 @@ Echo UI is an open-source design system and component library: the design tokens
 Every component comes from a production AI-agent app, so each one is the component that app renders, not a mock-up.
 In the components' copy, that app is called Echo.
 
+Browse it live: the [Component Library](https://kevinxu-cmd.github.io/echo-ui/components/) and [Storybook](https://kevinxu-cmd.github.io/echo-ui/storybook/).
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/assets/component-library-dark.png">
   <img alt="The Component Library filtered to its design-system components, each card showing a live preview: avatar, avatar group, badge, button, button group, callout, card, and card watermark" src=".github/assets/component-library-light.png">

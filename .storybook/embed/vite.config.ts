@@ -66,7 +66,8 @@ function watchStories(): Plugin {
 // runtime, as the app's tsconfig sets.
 export default defineConfig({
   root: here,
-  base: "/components/embed/",
+  // The docs site's base (DOCS_BASE, "/" unless deployed under a subpath) comes first.
+  base: `${process.env.DOCS_BASE || "/"}components/embed/`,
   publicDir,
   esbuild: { jsx: "automatic" },
   plugins: [tsconfigPaths({ root: appRoot }), tailwindcss(), prunePublicCopy(), watchStories()],

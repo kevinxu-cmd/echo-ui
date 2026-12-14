@@ -29,6 +29,16 @@ npm run preview     # serve the built site
 npm test            # generator, dev runner, check, and theme helper tests
 ```
 
+## Deploy
+
+CI deploys the site to GitHub Pages on every push to `main`, with Storybook built into its `storybook/` folder.
+Pages serves a project site under `/<repo>/`, so CI sets two variables for the build:
+
+| Variable | Effect |
+|----------|--------|
+| `DOCS_BASE` | The path the site is served under, such as `/echo-ui/`; defaults to `/` |
+| `DOCS_STORYBOOK` | When set, the nav links to the Storybook deployed beside the site |
+
 ## The Component Library is generated
 
 Every page under `/components/` except the Overview and Foundations is built from the repository's components on each build, so nothing here needs editing when a component changes.
