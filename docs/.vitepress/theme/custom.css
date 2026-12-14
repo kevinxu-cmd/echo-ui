@@ -1,0 +1,28 @@
+:root {
+  --vp-c-brand-1: #6366f1;
+  --vp-c-brand-2: #818cf8;
+  --vp-c-brand-3: #a5b4fc;
+}
+
+.vp-doc img {
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 8px;
+}
+
+/* The Component Library Overview is a card grid: give it the whole column
+   next to the sidebar instead of the reading width, up to a comfortable cap. */
+.component-library-overview .VPDoc .container,
+.component-library-overview .VPDoc .content {
+  max-width: none;
+}
+
+.component-library-overview .VPDoc .content-container {
+  max-width: 1200px;
+}
+
+/* Short inline code on Component Library pages (theme/inline-code.mjs) reads
+   as one word, so it never breaks after a hyphen: `text-h1`, not `text-` and
+   `h1` on two lines. */
+.vp-doc code.no-break {
+  white-space: nowrap;
+}

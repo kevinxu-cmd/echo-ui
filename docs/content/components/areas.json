@@ -1,0 +1,110 @@
+{
+  "home": {
+    "title": "Home",
+    "slug": "home",
+    "order": 1,
+    "intro": "Home is the page people land on after they sign in. Its header greets them and, in a new workspace, walks them through the first steps; below it are the items that need action, the agents and workflows edited most recently, and quick starts for chatting with an agent or running a workflow. These components are specific to Home, and the start grid is the one to study for quick-launch tiles."
+  },
+  "chat": {
+    "title": "Chat",
+    "slug": "chat",
+    "order": 2,
+    "intro": "Chat is where people talk to an agent. These components make up the conversation: the composer with its dataroom controls and @mentions, the agent picker, citations in replies, and the controls to share a chat or rerun it in another agent. Agent glyph is the one other surfaces reuse most, wherever an agent appears in a list."
+  },
+  "agent": {
+    "title": "Agents",
+    "slug": "agents",
+    "order": 3,
+    "intro": "Agents are the assistants people build, test, and publish in Echo, in two kinds: chat agents that people talk to, and tool agents that act on connected systems as steps in workflows. These components make up the agent library, with a page for each kind, and the agent editor, which steps a chat agent through basic info, the prompt, alignment anchors, and evals, and a tool agent through basic info, the prompt, and its tools. Reach for them when a surface needs to show or pick an agent, such as the agent card or the model picker."
+  },
+  "library": {
+    "title": "Library",
+    "slug": "library",
+    "order": 4,
+    "intro": "The agent and workflow libraries are where people browse what they and their teams have built. These two components give both libraries the same structure: a titled section that previews up to eight cards with a View all button, and the modal that shows the full set as cards or as a list. Use them for any new shelf of cards, so it behaves like the others."
+  },
+  "marketplace": {
+    "title": "Marketplace",
+    "slug": "marketplace",
+    "order": 5,
+    "intro": "The Marketplace is where published agents and workflows can be listed for anyone to find and copy. Listed badge marks each item a library shows that is on the Marketplace, and the listing dialog confirms a listing before it changes who can see the item."
+  },
+  "workflow": {
+    "title": "Workflows",
+    "slug": "workflows",
+    "order": 6,
+    "intro": "Workflows chain triggers, agents, approval steps, and file uploads into runs that happen on a schedule, from a webhook, or on demand. These components make up the workflow editor, with its canvas, node palette, and an inspector for each kind of node; its Run and Eval modes; and the read-only view of a published workflow. Workflow card and Step I/O are the ones most worth reusing outside the editor."
+  },
+  "runs": {
+    "title": "Runs",
+    "slug": "runs",
+    "order": 7,
+    "intro": "The Runs page lists the organization's workflow runs and lets people start one. These components make it up: a one-line summary of run outcomes, a launcher to pick a workflow and run it, the Needs you rows for runs waiting on a decision, and the filter bar above the table. Run status pill is the one to reuse wherever a run's status appears, as global search does."
+  },
+  "dataroom": {
+    "title": "Dataroom",
+    "slug": "dataroom",
+    "order": 8,
+    "intro": "The Dataroom holds the documents agents answer from: files and folders people upload, sources they connect, and pages they crawl from the web. These components cover browsing and organizing it, with one resource menu behind both the kebab and right-click; previewing a file; connecting a source; crawling a site; and each document's retrieval settings. The preview overlay is the one other pages reuse: the chat opens a cited document in it."
+  },
+  "connections": {
+    "title": "Connections",
+    "slug": "connections",
+    "order": 9,
+    "intro": "Connections is where an organization connects the outside tools its agents can use. Connections panel is the whole catalog, shared by the Connections page and the Settings modal, so reuse it rather than building another list of providers."
+  },
+  "prompt": {
+    "title": "Prompt",
+    "slug": "prompt",
+    "order": 10,
+    "intro": "A prompt is both a document to read and text to copy. Prompt view shows one as a card of formatted Markdown, with a toggle to its source, and Prompt markdown is the formatting alone, which the agent editor's prompt builder uses for the prompts it proposes. Use them wherever a prompt appears, so every prompt reads the same."
+  },
+  "priority": {
+    "title": "Priority",
+    "slug": "priority",
+    "order": 11,
+    "intro": "Priority is the list behind the bell in the sidebar: workflow runs that failed or wait on approval, and chats that drifted badly or that the assistant refused. Priority presentation holds the dot and label for each of these states, and the workflow library and its cards reuse it, so a state looks the same everywhere."
+  },
+  "audit-logs": {
+    "title": "Audit logs",
+    "slug": "audit-logs",
+    "order": 12,
+    "intro": "Audit Logs is the audit trail for chats and workflow runs, on three pages. Overview sums up a period: what needs attention now, stat tiles that compare the period with the one before, workflow runs by status and chat rounds by state, and the workflows that need attention and the agents that drift most. Chat logs lists chats under a preview of the selected chat's alignment chart, and each chat's session view shows its rounds and the details of one round. Run logs lists workflows and their runs under a timeline of the selected run, and each run's page lays its steps out on a timeline with the details of one step. Echo state pill is the one to reuse wherever a chat round's alignment state appears."
+  },
+  "user-management": {
+    "title": "Members and teams",
+    "slug": "members-and-teams",
+    "order": 13,
+    "intro": "Members and teams covers the people side of a workspace in Settings: members and their roles, invitations, teams, and personal API keys. Role badge and Status badge are the pieces to reuse wherever a person's role or account status appears. The area also has its own buttons, menu, dialog, and form fields, which some other panels use too, such as the Dataroom's retrieval settings; in new work, prefer the design system's Button, Menu, Modal, and Input."
+  },
+  "auth": {
+    "title": "Sign-in",
+    "slug": "sign-in",
+    "order": 14,
+    "intro": "Sign-in covers the pages where people create an account or sign in, with a password or a single sign-on provider. Auth card frames each page with the Echo logo, and the fields, sign-on buttons, and password checks inside it are made for these pages. Password validation is the piece to reuse wherever someone sets a new password."
+  },
+  "template": {
+    "title": "Page shell",
+    "slug": "page-shell",
+    "order": 15,
+    "intro": "The page shell is the frame every page sits in: the app sidebar, the Settings modal, and global search. Pages reuse App sidebar as it is, each with its own section of recent items inside it, and several of those sections open Search palette modal to search their items."
+  },
+  "icons": {
+    "title": "Provider icons",
+    "slug": "provider-icons",
+    "order": 16,
+    "intro": "Provider icon draws the logo of each outside product Echo connects to, from dataroom sources to agent tools. It looks a provider up by any of its ids, so use it wherever a provider appears and the logos stay consistent across the product."
+  },
+  "legal": {
+    "title": "Legal",
+    "slug": "legal",
+    "order": 17,
+    "intro": "Legal link shows a link to one of Echo's legal pages in the orange link style of the sign-in pages. It renders as a button that does nothing when clicked."
+  },
+  "other": {
+    "title": "Other",
+    "slug": "other",
+    "order": 18,
+    "intro": "This tag holds the components that belong to no single page. Scroll fade is the standard scrolling container: it fades whichever edge has more content beyond it, so use it for any scrolling list or rail."
+  }
+}

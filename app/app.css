@@ -1,0 +1,1254 @@
+@import "tailwindcss";
+
+/* Self-hosted fonts – add files to public/fonts/ (see public/fonts/README.md) */
+/* Neue Regrade (variable .ttf, wght axis). Only weights 400 (regular) and
+   550 (semibold/bold) are exposed; any other request snaps to the nearer. */
+@font-face {
+  font-family: "Neue Regrade";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/neue-regrade-variable.ttf") format("truetype-variations");
+}
+@font-face {
+  font-family: "Neue Regrade";
+  font-style: normal;
+  font-weight: 550;
+  font-display: swap;
+  src: url("/fonts/neue-regrade-variable.ttf") format("truetype-variations");
+}
+
+/* DM Sans (variable woff2, wght axis 100-1000, same "9pt" optical size as
+   the retired static files). The full weight range lets the Echo weight
+   tokens (450 regular, 500 medium, 550 semibold/bold) render as true
+   instances instead of snapping to the nearest static file. */
+@font-face {
+  font-family: "DM Sans";
+  font-style: normal;
+  font-weight: 100 1000;
+  font-display: swap;
+  src: url("/fonts/dm-sans-variable.woff2") format("woff2-variations");
+}
+
+/* Geist (variable woff2, wght axis 100-900) - opt-in body font swapped in via
+   Settings > Appearance (`:root[data-font="geist"]` below). Same Echo weight
+   tokens as DM Sans (450 regular, 500 medium, 550 semibold/bold). */
+@font-face {
+  font-family: "Geist";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/geist-variable.woff2") format("woff2-variations");
+}
+
+/* Noto Sans TC (variable woff2, wght axis 100-900) - default CJK body font for
+   Traditional Chinese. */
+@font-face {
+  font-family: "Noto Sans TC";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/NotoSansTC-Variable.woff2") format("woff2-variations");
+}
+
+/* LXGW WenKai (霞鹜文楷) - opt-in CJK literary body font. Popular open-source
+   Chinese typeface with an elegant, calligraphic feel. Two static files:
+   Regular takes the 450 regular token and Medium takes 500 and up (medium,
+   semibold/bold). Regular's range has to reach 450: declared as a bare 400,
+   CSS matching resolves 450 upward to Medium, so body text rendered from
+   Medium and the preloaded Regular sat unused. */
+@font-face {
+  font-family: "LXGW WenKai";
+  font-style: normal;
+  font-weight: 400 450;
+  font-display: swap;
+  src: url("/fonts/LXGWWenKai-Regular.woff2") format("woff2");
+}
+@font-face {
+  font-family: "LXGW WenKai";
+  font-style: normal;
+  font-weight: 500 700;
+  font-display: swap;
+  src: url("/fonts/LXGWWenKai-Medium.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Roboto Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/roboto-mono-regular.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  font-style: normal;
+  font-weight: 550;
+  font-display: swap;
+  src: url("/fonts/plus-jakarta-sans-semibold.woff2") format("woff2");
+}
+
+/* ============================================================
+   Echo Design System — Canonical Tokens
+   Source of truth: ai/echo_design_system.md
+   Consume in components via var(--token). Never hardcode hex
+   or pixel values for design-system surfaces. Tailwind utility
+   exposure for a subset of tokens is configured in the
+   @theme inline block further down.
+   ============================================================ */
+:root {
+  /* Background */
+  --bg-primary: #ffffff;
+  --bg-secondary: #f8f8f5;
+  --bg-tertiary: #f3f3ef;
+  /* Hover fill: a 4% ink wash over the primary surface rather than a
+     fixed gray, so it stays equally subtle in both themes (it references
+     the theme variables, so dark mode needs no override). Opaque on
+     purpose: hover classes replace a card's background, and a translucent
+     fill would let whatever sits behind the card show through. Use it for
+     hover states rather than --bg-elevated, an opaque gray for solid fills
+     such as toggle tracks, which is darker than --bg-primary in light mode. */
+  --bg-hover: color-mix(in srgb, var(--bg-primary) 96%, var(--text-primary));
+  --bg-elevated: #efeeeb;
+  /* The ground the card-art gradients are mixed back toward. Paper white here,
+     which is exactly --bg-primary; it earns a token of its own only because
+     dark mode needs to diverge from the canvas and this one must not. */
+  --card-art-ground: var(--bg-primary);
+  /* Surface ladder: fill for raised objects (floating cards, popovers,
+     modals). Steps lighter than the canvas in dark mode; in light mode
+     raised objects stay paper white. */
+  --surface-raised: var(--bg-primary);
+  --bg-inverse: #0b0f1a;
+  /* Primary (black) button: a charcoal fill, plus the `button-bevel` utility's sheen
+     (lighter toward the top), darkened edge and 1px top rim light. */
+  --button-primary-fill: #262626;
+  --button-primary-fill-hover: #333333;
+  --button-bevel-sheen: rgba(255, 255, 255, 0.055);
+  --button-bevel-edge: rgba(0, 0, 0, 0.24);
+  --button-bevel-rim: rgba(255, 255, 255, 0.16);
+
+  /* Text */
+  --text-primary: #0b0f1a;
+  --text-secondary: #585b63;
+  --text-muted: #64748b;
+  --text-disabled: #94a3b8;
+  --text-inverse: #ffffff;
+
+  /* Border */
+  /* Border ramp calibrated for 0.5px retina hairlines (measured WCAG
+     ratios vs white): subtle ~1.30:1, default ~1.41:1. Subtle must stay
+     clearly lighter than default so the hierarchy holds. */
+  --border-default: #d8d9d9;
+  --border-subtle: #e2e2de;
+  --border-strong: #585b63;
+
+  /* Accent */
+  --accent-orange: #ff8000;
+  --accent-orange-tint: #fff3e4;
+  --accent-blue: #3b76f6;
+  --accent-blue-tint: #e8eff7;
+  --accent-green: #10aa77;
+  --accent-green-tint: #e8f7ec;
+  --accent-yellow: #ebaa00;
+  --accent-yellow-tint: #fffce8;
+  --accent-red: #e0401e;
+  --accent-red-tint: #feebe7;
+  --accent-pink: #e55076;
+  --accent-pink-tint: #feeaf5;
+  --accent-purple: #47397d;
+  --accent-purple-tint: #eceaf4;
+  --accent-teal: #0e9aa7;
+  --accent-teal-tint: #e6f6f7;
+  --accent-dark-green: #0c4a1b;
+  --accent-dark-yellow: #50370d;
+  --accent-dark-purple: #47397d;
+  /* Error text on --accent-red-tint: --accent-red itself is under 4.5:1 there. */
+  --accent-dark-red: #b42318;
+  --accent-bright-red: #ca1f1b;
+
+  /* Category */
+  /* Category. A second color axis, separate from --accent-*: accent says
+     what a thing is (the card-art families use all eight accents), and
+     category says which department it serves. The scales stay separate
+     because every accent already leads a card-art family, so a category
+     streak drawn in an accent would vanish on the banner it lands on.
+
+     Ten hues, evenly spaced 36 degrees apart on the OKLCH hue wheel and
+     listed here in ramp order, anchored on convention: marketing magenta,
+     sales green, operations orange, engineering blue. Each sits at one
+     fixed lightness per theme and at the most chroma its hue can hold in
+     sRGB there, so neighboring categories stay distinct even as a light
+     tint on a card.
+
+     The banner glow does not draw these raw: it rebuilds each one at the
+     --category-tuned-* lightness and chroma below, keeping only the hue,
+     so every category carries the same visual weight over any card-art
+     gradient. After changing a hue, the tint, or the tuned lightness or
+     chroma, re-measure the separation between neighboring hues and the
+     contrast of the text that sits on them. */
+  /*! Derivation record for the category hues, for whoever retunes them. It
+     is a bang comment so the docs' token pages leave it out; minifiers drop
+     it too, since it sits inside a rule.
+
+     MARKETPLACE_DOMAINS lists the same values in its own filter order.
+
+     Derived rather than picked, because picking them by eye did not work. The
+     constraint that decides these numbers is that the streak is a 42% tint, not
+     a fill: two categories 3x closer on a card than they are in isolation. A
+     first pass spaced evenly in HSL put support and sales 0.018 apart in OKLab
+     once tinted, at the just-noticeable threshold, which would have read as one
+     color down a grid column. These sit at one fixed lightness per theme, at
+     the most chroma each hue can hold in sRGB there, with the hue gaps widened
+     across the cyan-teal arc that cannot hold much and narrowed where the reds
+     can. Worst pair is now 0.027 (light) and 0.029 (dark), and the faintest
+     streak is 0.121 from the banner beneath it.
+
+     Both scales stay clear of the text sitting on them: the worst name-on-
+     streak contrast is 8.46:1 in light and 5.64:1 in dark. Raising the tint or
+     darkening these is what breaks that, so re-measure if you touch either.
+
+     The banner no longer draws these raw. card-art's category glow rebuilds
+     each token at one OKLCH lightness and chroma per theme - the
+     --category-tuned-* pair below - keeping only the hue, so every category
+     lands at the same perceptual weight over any family gradient. The
+     measurements above were taken against the original 42% band and stand as
+     the derivation record for the hues; the tuned re-sit narrows the weight
+     spread they bound, but re-measure pair separation if you retune L or C.
+
+     The tenth hue, 2026-09-03. Ecommerce needed a color, and nine hues at
+     roughly 40 degrees apart left no gap wide enough to drop one into: the
+     widest arc in the old ramp was 44.7 degrees, and halving it would have put
+     a pair 22 degrees apart, which is 0.019 on the library banner - under the
+     ~0.02 a flat area needs to read as a different color at all. So the ramp
+     was re-spaced rather than squeezed: ten hues, evenly, 36 degrees apart.
+
+     Because the tuned re-sit keeps only the hue, this is a rotation and
+     nothing else - no lightness or chroma decision was reopened, and each
+     token still sits at its theme's fixed L and at the most chroma that hue
+     holds in sRGB there. The offset was solved for rather than chosen: 16.6
+     degrees is the phase that minimizes the largest rotation any shipped hue
+     has to make.
+
+     That largest rotation is 13.7 degrees in light and 16.9 in dark, both on
+     data. The two differ because the phase was solved against the light ramp
+     and the old dark ramp was never an exact copy of it - dark data sat at
+     215.5 where light data sat at 219 - so dark inherits the light solution
+     plus its own old drift. Every category still keeps its identity at either
+     figure: sales is still green, support still teal, data still cyan.
+
+     Worst adjacent pair is now 36 degrees everywhere, which measures 0.038
+     (light) and 0.036 (dark) on the marketplace banner, and 0.030 and 0.028 on
+     the library banner. That is a tenth category bought for about 9% of the
+     old separation, and it stays clear of the threshold with room to spare. */
+  --category-people: #d0616b;
+  --category-marketing: #c064a3;
+  --category-legal: #9d71cd;
+  --category-engineering: #6683de;
+  --category-data: #0095ca;
+  --category-ecommerce: #009d9f;
+  --category-support: #01a26c;
+  --category-sales: #769726;
+  --category-finance: #a98400;
+  --category-operations: #ca6d29;
+  /* The tuned re-sit: one lightness and chroma every category is drawn at
+     when it paints the banner glow. Hue is the only thing a token keeps. */
+  --category-tuned-l: 0.62;
+  --category-tuned-c: 0.135;
+  /* The ink re-sit, 2026-09-04. The category is also a word now - the eyebrow
+     over a listing's name - and the tuned pair above is built for a bloom at
+     half alpha, not for text: at L 0.62 the label measured 3.4:1 on the
+     workflow banner. So the word gets its own pair, same hue, sat where an
+     11px label clears 4.5:1 on every family gradient it can land on.
+
+     Solved rather than picked, against the real stack under the label - the
+     gradient at the art tint, the highlight, the glow at its alpha beside the
+     plate, and the caption scrim at its weakest - in card-category-ink.test.ts,
+     which re-measures both themes on every run. L 0.42 is the lightest value
+     that clears the floor on the darkest light stop, the purple-led workflow
+     variant, where support (the hue with the most luminance at this L) sits
+     at 4.72:1; every other pair is 5.5:1 or better. The chroma is a ceiling:
+     the reds and purples hold the full 0.13, and the cyan-teal arc is
+     gamut-mapped down to 0.07-0.10, which is the same asymmetry the raw scale
+     carries and is why the inks read as deep rather than as neon. */
+  --category-ink-l: 0.42;
+  --category-ink-c: 0.13;
+
+  /* Effect */
+  /* Effect (low level: compose these into the shadows below). A shadow is the
+     surface in shade, so every layer derives from --shadow-ink, a
+     near-black in the same warm family as the surfaces (hue 60), via
+     relative color syntax. --elevation-N are the ambient-layer inks
+     (micro-alpha band, monotonic), --shadow-key the tight contact layer,
+     --ring-ink the 0.5px hairline ring. */
+  --shadow-ink: hsl(60 10% 8%);
+  --elevation-0: hsl(from var(--shadow-ink) h s l / 6%);
+  --elevation-1: hsl(from var(--shadow-ink) h s l / 8%);
+  --elevation-2: hsl(from var(--shadow-ink) h s l / 10%);
+  --shadow-key: hsl(from var(--shadow-ink) h s l / 6%);
+  --ring-ink: hsl(from var(--shadow-ink) h s l / 10%);
+  --ring-ink-strong: hsl(from var(--shadow-ink) h s l / 20%);
+  /* Diagonal stripes over a chart segment (waiting, partial data): one ink for both themes,
+     because the segments under it are accent colours that do not change with the theme. */
+  --hatch-ink: rgba(0, 0, 0, 0.25);
+  /* Top rim light inside raised objects. Transparent in light mode so the
+     elevation composites can carry the layer unconditionally; dark mode
+     gives it a real value (light source above). */
+  --inset-highlight: transparent;
+  --overlay: rgba(30, 41, 59, 0.1);
+
+  /* Table rows */
+  /* Table row hover. Deliberately an alpha tint, not a surface token: it has to
+     sit on whatever ground the row already has. Theme-aware because a white
+     alpha is invisible on the light theme's white row, so light tints with ink
+     and dark tints with paper. */
+  --row-hover: rgba(11, 15, 26, 0.04);
+
+  --row-selected: color-mix(in srgb, var(--accent-blue) 6%, transparent);
+  --row-active: var(--bg-tertiary);
+  --table-gutter: 16px;
+  --table-gap: 20px;
+  --table-header-h: 36px;
+  --table-header-h-comfortable: 40px;
+  --table-footer-h: 36px;
+  --table-row-h: 52px;
+  --table-row-h-comfortable: 64px;
+
+  /* Composite shadows - the only elevations allowed by spec
+     (ai/FE/echo-shadow-depth-spec.md). Anatomy per elevation: a top rim
+     light (transparent in light mode, real in dark), a tight key (contact)
+     layer, a wide ambient layer whose negative spread pulls the blur in so
+     it wraps instead of haloing, and a 0.5px hairline ring so edge and
+     depth transition together on raised objects. */
+  --shadow-elevation-0:
+    inset 0 1px 0 0 var(--inset-highlight),
+    0 1px 2px -1px var(--shadow-key),
+    0 1px 4px -2px var(--elevation-0),
+    0 0 0 0.5px var(--ring-ink);
+  --shadow-elevation-1:
+    inset 0 1px 0 0 var(--inset-highlight),
+    0 1px 2px -1px var(--shadow-key),
+    0 4px 12px -2px var(--elevation-1),
+    0 0 0 0.5px var(--ring-ink);
+
+  --shadow-elevation-1-hover:
+    inset 0 1px 0 0 var(--inset-highlight),
+    0 1px 2px -1px var(--shadow-key),
+    0 4px 12px -2px var(--elevation-1),
+    0 0 0 0.5px var(--ring-ink-strong);
+  --shadow-elevation-2:
+    inset 0 1px 0 0 var(--inset-highlight),
+    0 2px 4px -2px var(--shadow-key),
+    0 8px 24px -4px var(--elevation-2),
+    0 0 0 0.5px var(--ring-ink);
+
+  /* Drawer composite - the docked drawers (workflow palette + editor panel,
+     DetailPanel; via workflow/drawer-chrome.ts). Elevation-2's key/ambient
+     geometry with the ambient ink dropped to --elevation-0 so the drawers hug
+     the canvas instead of smudging it. No hairline ring: drawer-chrome.ts
+     draws it on a layer above the drawer's contents, because any ring in
+     this shadow paints under them. Utility: shadow-drawer. */
+  --shadow-drawer:
+    inset 0 1px 0 0 var(--inset-highlight),
+    0 2px 4px -2px var(--shadow-key),
+    0 8px 24px -4px var(--elevation-0);
+  /* The same drawer floating over a page instead of docked beside a canvas
+     (Home's review panel): elevation-2's full ambient ink, plus a layer cast
+     sideways. The drawer fills the page's height, so a shadow that only
+     falls downward never shows along the edge that meets the content.
+     Utility: shadow-drawer-raised. */
+  --shadow-drawer-raised:
+    inset 0 1px 0 0 var(--inset-highlight),
+    0 2px 4px -2px var(--shadow-key),
+    0 8px 24px -4px var(--elevation-2),
+    -12px 0 32px -12px var(--elevation-2);
+
+  /* Bevel composites - the component top-sheen insets formerly hand-rolled
+     from the retired --inset-soft/--inset-strong raws - plus the input-well
+     inner shade. Utilities: shadow-bevel-strong / shadow-bevel-soft /
+     shadow-well. */
+  /* A crisp 1px rim, no blur: the fade read as a smudge under the chrome edge. */
+  --shadow-bevel-strong: inset 0 1px 0 0 rgba(255, 255, 255, 0.95);
+  --shadow-bevel-soft: inset 0 4px 4px 0 rgba(255, 255, 255, 0.2);
+  --shadow-well: inset 0 1px 2px 0 hsl(from var(--shadow-ink) h s l / 3%);
+  /* Control lift - a white control lit from above: a 1px shade inside the bottom edge and a 1px
+     rim light inside the top (transparent in light mode, real in dark). The white button's
+     answer to the black button's `button-bevel`. -thumb adds a hairline ring for a borderless
+     segmented-control thumb, which has no border to give it an edge on its track.
+     Utilities: shadow-control / shadow-control-thumb. */
+  --shadow-control: inset 0 -1px 0 0 var(--shadow-key), inset 0 1px 0 0 var(--inset-highlight);
+  --shadow-control-thumb: var(--shadow-control), 0 0 0 var(--stroke-border) var(--border-default);
+
+  /* Focus ring — 1px accent edge + soft glow (Claude-style). Inherits dark mode via the tokens it references. */
+  --shadow-focus:
+    inset 0 0 0 1px var(--bg-primary),
+    0 0 0 1px var(--accent-blue),
+    0 0 6px 1px hsl(from var(--accent-blue) h s l / 60%);
+
+  /* Spacing — never add intermediate values */
+  --space-2: 2px;
+  --space-4: 4px;
+  --space-6: 6px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-40: 40px;
+  --space-48: 48px;
+  --space-64: 64px;
+  --space-72: 72px;
+  --space-100: 100px;
+
+  /* Layout - the default width of a left rail's content, which aligned
+     columns borrow (the published workflow's spine). The app sidebar itself
+     is resizable and its rows fill it instead. Use it as
+     grid-cols-[var(--sidebar-width)_1fr] rather than repeating the number. */
+  --sidebar-width: 224px;
+
+  /* Radius - circular elements may use 9999px; otherwise stop at xl */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-xl: 20px;
+
+  /* Stroke */
+  --stroke-border: 1px;
+  --stroke-icon: 1.4px;
+
+  /* Font role aliases (canonical names — landing aliases preserved below) */
+  --font-heading: "Neue Regrade", "Plus Jakarta Sans", ui-sans-serif, system-ui,
+    sans-serif;
+  --font-body: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Roboto Mono", ui-monospace, monospace, sans-serif;
+
+  color-scheme: light;
+}
+
+/* Body-font preference — explicit opt-in via data attribute, mirroring the
+   theme mechanism. `--font-body` is a live var() reference everywhere (the
+   @theme inline block maps it through, and legacy `--font-sans` aliases it),
+   so this single override re-fonts all body text. DM Sans stays the
+   unattributed default. */
+:root[data-font="geist"] {
+  --font-body: "Geist", ui-sans-serif, system-ui, sans-serif;
+}
+
+/* CJK font stacks — Traditional Chinese.
+   Default body: Noto Sans TC (no data-font attr = default for zh locale).
+   Opt-in: LXGW WenKai via data-font="lxgw-wenkai". */
+:root[lang="zh-TW"] {
+  --font-heading: "Neue Regrade", "Plus Jakarta Sans", "Noto Sans TC",
+    "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+  --font-body: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei",
+    system-ui, sans-serif;
+}
+:root[lang="zh-TW"][data-font="lxgw-wenkai"] {
+  --font-body: "LXGW WenKai", "Noto Sans TC", "PingFang TC",
+    "Microsoft JhengHei", system-ui, sans-serif;
+}
+
+/* Dark mode — explicit opt-in via data attribute (per spec).
+   Components that consume canonical tokens via var() automatically flip. */
+:root[data-theme="dark"] {
+  --bg-primary: #111314;
+  --bg-secondary: #202020;
+  --bg-tertiary: #2b2b2b;
+  /* --bg-hover needs no dark override: the :root color-mix re-resolves
+     against this block's --bg-primary/--text-primary. */
+  --bg-elevated: #343434;
+  /* Same value as --bg-elevated by coincidence of the dark ramp; the two
+     jobs (legacy hover fill vs raised-object fill) stay separate tokens. */
+  --surface-raised: #343434;
+  /* The card-art ground, and the one surface token that deliberately does NOT
+     equal --bg-primary in dark.
+
+     Both themes spend the same accent percentages, so the ground is the whole
+     of the difference between them, and at 34/20 two thirds of every gradient
+     stop was this colour. Against #111314 that put the leading stop at OKLab
+     L 0.336 where light mode sits at 0.874, on identical chroma - the dark art
+     was not washed out, it was dim, and it read as heavy next to everything
+     else on the page.
+
+     Lifted to L 0.30, keeping --bg-primary's own hue (229) and chroma (0.004)
+     so it still reads as the same family of surface rather than as a grey
+     patch. The leading stop lands at 0.417: a clearly visible step up, and
+     still less than half of light mode's, so dark art stays dark.
+
+     The cost is contrast headroom on the library banner, which carries the
+     card name. Worst name contrast in dark goes from 11.40:1 to 7.86:1 -
+     re-measure this if the value moves again, because the 4.5:1 floor is what
+     bounds it. */
+  --card-art-ground: #2c2e2f;
+  --bg-inverse: #eaebe6;
+  --button-primary-fill: #e4e4e0;
+  --button-primary-fill-hover: #f0f0ed;
+  --button-bevel-sheen: rgba(255, 255, 255, 0.5);
+  --button-bevel-edge: rgba(0, 0, 0, 0.16);
+  --button-bevel-rim: rgba(255, 255, 255, 0.9);
+
+  --text-primary: #fbfbfa;
+  /* Neutral grays (former slate ramp desaturated at equal lightness) so text
+     sits cleanly on the neutral surfaces. The light-mode #585b63 stays out:
+     on near-black it is ~2.9:1 and dimmer than --text-muted, inverting the
+     hierarchy. Ramp: primary > secondary > muted > disabled. */
+  --text-secondary: #d6d6d6;
+  --text-muted: #a6a6a6;
+  --text-disabled: #444444;
+  --text-inverse: #000000;
+
+  /* Dark ramp measured vs --bg-secondary (#202020): subtle ~1.27:1,
+     default ~1.48:1. The pre-calibration #242424 sat below the surface
+     itself and read as invisible. */
+  --border-default: #3c3c3c;
+  --border-subtle: #323232;
+  --border-strong: #a6a6a6; /* == --text-muted, mirroring light mode's border-strong == text-secondary pairing */
+
+  --accent-orange-tint: #3d2200;
+  --accent-blue-tint: #12234a;
+  --accent-green-tint: #042b1e;
+  --accent-yellow-tint: #3d2e00;
+  --accent-red-tint: #3d1108;
+  --accent-pink-tint: #3d001f;
+  --accent-purple-tint: #1a1430;
+  --accent-teal-tint: #032b2e;
+
+  /* Text-on-tint accents: the light-mode values are near-black greens/ambers,
+     which vanish against the dark tints above, so they flip to light tones of
+     the same hue (readable on both the tints and the plain dark surfaces). */
+  --accent-dark-green: #6fd3a4;
+  --accent-dark-yellow: #f2c14e;
+  --accent-dark-purple: #b1a3e8;
+  --accent-dark-red: #ff8a75;
+
+  /* Category, dark. Same ten hues lifted and desaturated: the light values are
+     mid-tone and read as mud once the banner tint behind them goes dark. */
+  --category-people: #f87581;
+  --category-marketing: #e678c3;
+  --category-legal: #bc88f5;
+  --category-engineering: #7f9fff;
+  --category-data: #00b3f1;
+  --category-ecommerce: #00bcbe;
+  --category-support: #02c282;
+  --category-sales: #8fb530;
+  --category-finance: #ca9e00;
+  --category-operations: #f18333;
+  /* Dark banners are deeper, so the tuned glow sits lighter and a touch less
+     chromatic to hold the same perceived weight it has in light. */
+  --category-tuned-l: 0.74;
+  --category-tuned-c: 0.125;
+  /* Dark ink runs light on a dark ground, and has less room than it looks:
+     the yellow- and orange-led banners sit at L 0.47 once tinted, and the
+     art's white highlight lifts them further. L 0.87 is the darkest value that
+     clears 4.5:1 there - marketing on the yellow-led skill variant is the
+     floor at 4.55:1, the orange-led tool agent is next at 4.79:1, and the cool
+     banners run 5.2:1 to 6.4:1. At this lightness sRGB holds far less chroma,
+     so the 0.11 ceiling is reached only by the yellow-green-teal arc and the
+     reds and blues are mapped to 0.06-0.09: pastels, but each still its own
+     hue. See the light block for the derivation and the guard. */
+  --category-ink-l: 0.87;
+  --category-ink-c: 0.11;
+
+  /* Dark elevation is surface lightness + rim light + ring, not glow: the
+     ambients are black drops that only register over near-black grounds
+     (the primary canvas, dimmed backdrops). */
+  --elevation-0: rgba(0, 0, 0, 0.25);
+  --elevation-1: rgba(0, 0, 0, 0.35);
+  --elevation-2: rgba(0, 0, 0, 0.5);
+  /* Black key drop: near-invisible on mid-gray surfaces, but it earns its
+     keep when a panel sits over a near-black canvas. */
+  --shadow-key: rgba(0, 0, 0, 0.4);
+  /* Top rim light standing in for the light source above. */
+  --inset-highlight: rgba(255, 255, 255, 0.06);
+  /* The ring is the load-bearing edge layer in dark mode. The dark
+     per-layer values are absolute (paper, not --shadow-ink derived)
+     because the theme flips at the per-layer boundary. */
+  --ring-ink: rgba(255, 255, 255, 0.08);
+  --ring-ink-strong: rgba(255, 255, 255, 0.16);
+  --shadow-bevel-strong: inset 0 1px 0 0 rgba(0, 0, 0, 0.1);
+  --shadow-bevel-soft: inset 0 4px 4px 0 rgba(255, 255, 255, 0.02);
+  --overlay: rgba(26, 26, 26, 0.4);
+  --row-hover: rgba(255, 255, 255, 0.04);
+
+  color-scheme: dark;
+}
+
+/* ============================================================
+   Retina hairline borders (ai/FE/echo-shadow-depth-spec.md)
+   On 2x+ displays every standard border thins to 0.5px = one
+   device pixel; 1x displays keep 1px, where 0.5px border
+   rendering is engine-dependent. --stroke-border is the single
+   source of truth: the overrides below re-point Tailwind's
+   border width utilities at it, so callsites keep writing
+   plain `border` / `border-t` / etc. Not covered (extend here
+   on first use): border-x/y, border-s/e, divide-x, and
+   variant-prefixed widths like lg:border-r, which must use
+   border-r-[length:var(--stroke-border)] instead.
+   ============================================================ */
+@custom-variant retina {
+  @media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 2x) {
+    @slot;
+  }
+}
+
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 2x) {
+  :root {
+    --stroke-border: 0.5px;
+  }
+}
+
+/* Same layer as the generated utilities but later in source order, so these
+   win at equal specificity. Width only: border-style stays with Tailwind's
+   own rules. The divide-y form mirrors the emitted reverse-aware calc. */
+@layer utilities {
+  .border { border-width: var(--stroke-border); }
+  .border-t { border-top-width: var(--stroke-border); }
+  .border-b { border-bottom-width: var(--stroke-border); }
+  .border-l { border-left-width: var(--stroke-border); }
+  .border-r { border-right-width: var(--stroke-border); }
+  .divide-y > :not(:last-child) {
+    border-top-width: calc(var(--stroke-border) * var(--tw-divide-y-reverse));
+    border-bottom-width: calc(var(--stroke-border) * calc(1 - var(--tw-divide-y-reverse)));
+  }
+}
+
+/* The raised finish on a filled button (Button primary, and an orange CTA that recolours
+   it): a sheen lighter toward the top, a darkened edge and a 1px top rim light. The
+   fill stays a bg- class so a caller can recolour it. The edge is an inset ring, not a
+   border, so it adds no size; the rim sits 1px inside it. */
+@utility button-bevel {
+  background-image: linear-gradient(to bottom, var(--button-bevel-sheen), transparent);
+  box-shadow:
+    inset 0 0 0 1px var(--button-bevel-edge),
+    inset 0 2px 0 0 var(--button-bevel-rim);
+}
+
+/* ============================================================
+   Tailwind v4 — Utility Generation (canonical tokens)
+   Exposes a curated subset of design-system tokens as Tailwind
+   utilities. Semantic surface/text tokens are intentionally NOT
+   exposed here — consume them via var() to avoid `text-text-*`
+   and `bg-bg-*` class names. Border/accent/radius/shadow/font/
+   typography are all ergonomic with utilities.
+   ============================================================ */
+@theme inline {
+  /* Border colors → border-border-default / -subtle / -strong */
+  --color-border-default: var(--border-default);
+  --color-border-subtle: var(--border-subtle);
+  --color-border-strong: var(--border-strong);
+
+  /* Accent colors → bg-accent-*, text-accent-*, border-accent-* */
+  --color-accent-orange: var(--accent-orange);
+  --color-accent-orange-tint: var(--accent-orange-tint);
+  --color-accent-blue: var(--accent-blue);
+  --color-accent-blue-tint: var(--accent-blue-tint);
+  --color-accent-green: var(--accent-green);
+  --color-accent-green-tint: var(--accent-green-tint);
+  --color-accent-yellow: var(--accent-yellow);
+  --color-accent-yellow-tint: var(--accent-yellow-tint);
+  --color-accent-red: var(--accent-red);
+  --color-accent-red-tint: var(--accent-red-tint);
+  --color-accent-pink: var(--accent-pink);
+  --color-accent-pink-tint: var(--accent-pink-tint);
+  --color-accent-purple: var(--accent-purple);
+  --color-accent-purple-tint: var(--accent-purple-tint);
+  --color-accent-teal: var(--accent-teal);
+  --color-accent-teal-tint: var(--accent-teal-tint);
+  --color-accent-dark-green: var(--accent-dark-green);
+  --color-accent-dark-yellow: var(--accent-dark-yellow);
+  --color-accent-dark-purple: var(--accent-dark-purple);
+  --color-accent-dark-red: var(--accent-dark-red);
+  --color-accent-bright-red: var(--accent-bright-red);
+
+  /* Radius → rounded-sm / -md / -lg / -xl */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-xl: 20px;
+
+  /* Shadow → shadow-elevation-0 / -1 / -2, shadow-drawer, shadow-bevel-*, shadow-well, shadow-control* */
+  --shadow-elevation-0: var(--shadow-elevation-0);
+  --shadow-elevation-1: var(--shadow-elevation-1);
+  --shadow-elevation-1-hover: var(--shadow-elevation-1-hover);
+  --shadow-elevation-2: var(--shadow-elevation-2);
+  --shadow-drawer: var(--shadow-drawer);
+  --shadow-drawer-raised: var(--shadow-drawer-raised);
+  --shadow-bevel-strong: var(--shadow-bevel-strong);
+  --shadow-bevel-soft: var(--shadow-bevel-soft);
+  --shadow-well: var(--shadow-well);
+  --shadow-control: var(--shadow-control);
+  --shadow-control-thumb: var(--shadow-control-thumb);
+
+  /* Stacking → z-dock / z-overlay / z-toast / z-tooltip, the app's trunk layers. Page content
+     stays in z-0..z-10. A dock floats over the page but under every overlay (the dataroom
+     selection tray, the bulk action bar, side panels). Overlay is every Radix menu, popover,
+     select, hover card and dialog. Toasts sit over dialogs, since their actions are often about
+     a dialog's own work; tooltips sit over everything a trigger can be in. */
+  --z-index-dock: 40;
+  --z-index-overlay: 50;
+  --z-index-toast: 120;
+  --z-index-tooltip: 1000;
+
+  /* Font families → font-heading / -body / -mono */
+  --font-heading: var(--font-heading);
+  --font-body: var(--font-body);
+  --font-mono: var(--font-mono);
+
+  /* Letter spacing → tracking-heading / tracking-body / tracking-mono.
+     Single source of truth per font family; the text-* scale below
+     references these, so edit the value here to retune the whole app. */
+  /* Neue Regrade, every size. Deliberately px and not em: an em value scales
+     with the type, so it would tighten the display sizes several times harder
+     than the small ones (-0.048em is -2.5px at h1 but only -0.86px at h7). A
+     flat -0.5px tightens every heading by the same amount, which is what the
+     face is drawn for. */
+  --tracking-heading: -0.5px;
+  /* --tracking-body: min(-0.065em + 0.68px, -0.02em + 0.14px); */
+  --tracking-mono: -0.04em;
+
+  /* Typography scale → text-h1..h7, text-paragraph, text-body, text-small,
+     text-caption (paired font-size + line-height + tracking + weight) */
+  --text-h1: 52px;
+  --text-h1--line-height: 120%;
+  --text-h1--letter-spacing: var(--tracking-heading);
+  --text-h1--font-weight: 550;
+
+  --text-h2: 45px;
+  --text-h2--line-height: 120%;
+  --text-h2--letter-spacing: var(--tracking-heading);
+  --text-h2--font-weight: 550;
+
+  --text-h3: 40px;
+  --text-h3--line-height: 120%;
+  --text-h3--letter-spacing: var(--tracking-heading);
+  --text-h3--font-weight: 550;
+
+  --text-h4: 36px;
+  --text-h4--line-height: 120%;
+  --text-h4--letter-spacing: var(--tracking-heading);
+  --text-h4--font-weight: 550;
+
+  --text-h5: 32px;
+  --text-h5--line-height: 120%;
+  --text-h5--letter-spacing: var(--tracking-heading);
+  --text-h5--font-weight: 550;
+
+  --text-h6: 28px;
+  --text-h6--line-height: 120%;
+  --text-h6--letter-spacing: var(--tracking-heading);
+  --text-h6--font-weight: 550;
+
+  --text-h7: 18px;
+  --text-h7--line-height: 120%;
+  --text-h7--letter-spacing: var(--tracking-heading);
+  --text-h7--font-weight: 550;
+
+  --text-paragraph: 16px;
+  --text-paragraph--line-height: 140%;
+  --text-paragraph--letter-spacing: var(--tracking-body);
+
+  --text-body: 14px;
+  --text-body--line-height: 140%;
+  --text-body--letter-spacing: var(--tracking-body);
+
+  /* Menu, select and popover-list rows: one step under body so dense lists read lighter. */
+  --text-menu: 13px;
+  --text-menu--line-height: 140%;
+  --text-menu--letter-spacing: var(--tracking-body);
+
+  --text-small: 12px;
+  --text-small--line-height: 140%;
+  --text-small--letter-spacing: var(--tracking-body);
+
+  --text-caption: 10px;
+  --text-caption--line-height: 140%;
+  --text-caption--letter-spacing: var(--tracking-body);
+
+  /* Font weights - the app's regular DM Sans weight is 450 rather than the
+     typeface's 400, and both semibold and bold are 550. --font-weight-normal
+     is set to match, so the standard font-normal utility follows suit, and
+     mid-regular is an alias of regular. These intentionally override
+     Tailwind's default weights. */
+  --font-weight-normal: 450;
+  --font-weight-regular: 450;
+  --font-weight-mid-regular: 450;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 550;
+  --font-weight-bold: 550;
+}
+
+/* ============================================================
+   Legacy: Landing / onboarding LAYOUT tokens
+   The color + font-family tokens that used to live here were
+   migrated to canonical Echo tokens and removed. Only sizing /
+   spacing / type-scale / motion tokens remain, still consumed by
+   onboarding + workflow-builder. Prefer canonical tokens above.
+   ============================================================ */
+@theme {
+  /* Color + font-family aliases were removed after onboarding +
+     workflow-builder finished migrating to canonical Echo tokens.
+     Inter is gone; --font-sans resolves to the DM Sans body stack. */
+  --font-sans: var(--font-body);
+  /* Platform (Figma) – sizes/widths kept (not colors or fonts) */
+  --platform-stroke-border-width: 1px;
+  --platform-font-size-caption: 10px;
+  --platform-font-size-small-text: 12px;
+  /* Figma font sizes */
+  --landing-font-size-h2: 45px;
+  --landing-font-size-h5: 32px;
+  --landing-font-size-h6: 28px;
+  --landing-font-size-paragraph: 16px;
+  --landing-font-size-mono: 14px;
+  --landing-font-size-small: 12px;
+  --landing-font-size-card-title: 15.5px;
+  --landing-font-size-option: 13.5px;
+  --landing-font-size-caption: 11px;
+  /* Figma line heights */
+  --landing-line-height-tight: 1;
+  --landing-line-height-paragraph: 1.5;
+  --landing-line-height-body: 20px;
+  --landing-line-height-small: 16px;
+  --landing-line-height-card-title: 23.25px;
+  --landing-line-height-caption: 17.25px;
+  /* Figma letter spacing */
+  --landing-tracking-h2: -0.9px;
+  --landing-tracking-h5: -0.64px;
+  --landing-tracking-h6: -0.56px;
+  --landing-tracking-paragraph-inline: -0.048px;
+  --landing-tracking-caption: -0.3px;
+  --landing-tracking-section-label: -0.1px;
+  --landing-tracking-uppercase-sub: 0.33px;
+  --landing-tracking-paragraph: -0.048px;
+  --landing-tracking-mono: -0.042px;
+  --landing-tracking-small: -0.0316px;
+  /* Figma spacing / layout */
+  --landing-gap-section: 12px;
+  --landing-gap-tight: 4px;
+  --landing-gap-intro-section: 8px;
+  --landing-gap-cards: 10px;
+  --landing-radius-stats: 12px;
+  --landing-radius-button: 12px;
+  --landing-radius-intro-button: 16.4px;
+  --landing-radius-card: 14px;
+  --landing-radius-tag: 5px;
+  --landing-stats-padding: 16px;
+  --landing-button-padding-x: 36px;
+  --landing-button-padding-y: 16px;
+  --landing-card-padding: 22.553px;
+  --landing-card-gap: 13.993px;
+  --landing-card-inner-gap: 8px;
+  --landing-border-card: 0.556px;
+  /* Motion — micro-interaction scale */
+  --duration-fast: 120ms; /* color shifts, small state changes */
+  --duration-base: 180ms; /* hover, press */
+  --duration-slow: 260ms; /* dropdowns, panels, overlays */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --transition-duration-fast: var(--duration-fast);
+  --transition-duration-base: var(--duration-base);
+  --transition-duration-slow: var(--duration-slow);
+  /* Workflow editor panel body swap (overview <-> inspector). */
+  --animate-panel-swap: panel-swap var(--duration-fast) var(--ease-out) both;
+  /* Tooltip bubble entrance and exit (Tooltip and HoverCard molecules). */
+  --animate-tooltip-in: tooltip-in var(--duration-fast) var(--ease-out) both;
+  --animate-tooltip-out: tooltip-out var(--duration-fast) var(--ease-out) both;
+  --animate-tooltip-fade-in: tooltip-fade-in var(--duration-fast) var(--ease-out) both;
+  --animate-tooltip-fade-out: tooltip-fade-out var(--duration-fast) var(--ease-out) both;
+  /* Canvas check-verdict pill entrance (WorkflowCheckMessages). */
+  --animate-check-pill-in: check-pill-in var(--duration-base) var(--ease-out) both;
+  /* Home review panel "Your turn": the section rises in (staggered by animation-delay)
+     and the pill's dot keeps a slow ping while the run waits. */
+  --animate-your-turn-in: your-turn-in var(--duration-slow) var(--ease-out) both;
+  --animate-your-turn-ping: your-turn-ping 2.4s var(--ease-out) infinite;
+  /* Workflow connector comet (EdgeComet); each wire sets its own duration and phase inline. */
+  --animate-edge-comet: edge-comet 2s cubic-bezier(0.45, 0, 0.55, 1) infinite both;
+  --animate-menu-in: menu-in var(--duration-base) var(--ease-out) both;
+  --animate-menu-out: menu-out var(--duration-fast) var(--ease-out) both;
+  /* Modal organism: the panel enters slow and leaves at base speed; the scrim and the
+     reduced-motion panel only fade. */
+  --animate-modal-in: modal-in var(--duration-slow) var(--ease-out) both;
+  --animate-modal-out: modal-out var(--duration-base) var(--ease-out) both;
+  --animate-modal-fade-in: modal-fade-in var(--duration-slow) var(--ease-out) both;
+  --animate-modal-fade-out: modal-fade-out var(--duration-base) var(--ease-out) both;
+}
+
+html,
+body {
+  background-color: var(--bg-primary);
+}
+
+/* Overscroll — none, anywhere: no rubber-band bounce, no pull-to-refresh,
+   and no scroll chaining out of nested scroll areas. On the root scroller
+   this also disables trackpad swipe-back navigation, which is intentional
+   (canvas panning and horizontal lists would trigger it). Universal like
+   the scrollbar rule below: overscroll-behavior only applies to scroll
+   containers, so it is a no-op everywhere else. */
+/* * {
+  overscroll-behavior: none;
+} */
+
+/* Scrollbars — thin and auto-hiding for every scroll area. The thumb is
+   transparent at rest and appears on hover / focus-within, hiding again when
+   you leave. The thin width is always reserved, so only the color toggles —
+   no layout shift. `scrollbar-color` inherits but `scrollbar-width` does not,
+   so apply both universally. Standard properties (modern Chromium/Safari/
+   Firefox); pairs with the scroll-fade primitive (useScrollFade / ScrollFade). */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+}
+*:hover,
+*:focus-within {
+  scrollbar-color: var(--border-default) transparent;
+}
+
+/* Global default body typography → DM Sans at the 450 regular weight +
+   Echo body tracking, so text that never opts into the text-* scale or a
+   font-* weight utility still follows the tokens. Headings and mono opt
+   out via text-h* / tracking-heading / tracking-mono; their static faces
+   resolve an inherited 450 back to their 400 instances. */
+body {
+  font-family: var(--font-body);
+  font-weight: var(--font-weight-regular);
+  letter-spacing: var(--tracking-body);
+}
+
+/* Onboarding: default to landing body font so nothing inherits Inter/system from body */
+.onboarding-type {
+  font-family: var(--font-body);
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Chat: Echo UI – same typography as onboarding */
+.chat-type {
+  font-family: var(--font-body);
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ============================================================
+   User Management - entrance + overlay motion.
+   Self-scoped (um- prefix). Respects reduced-motion.
+   ============================================================ */
+@keyframes um-rise {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes um-pop {
+  from { opacity: 0; transform: translateY(-4px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes um-toast {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+.um-reveal { animation: um-rise var(--duration-slow) var(--ease-out) both; }
+.um-toast { animation: um-toast var(--duration-slow) var(--ease-out) both; }
+
+/* Workflow editor panel body swap — `motion-safe:animate-panel-swap` on the
+   overview/inspector body so each mode-swap fades + slides in (remount keyed). */
+@keyframes panel-swap {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Tooltip bubble entrance — `motion-safe:animate-tooltip-in` on the Tooltip
+   molecule's content; grows from the trigger side via Radix's transform origin. */
+@keyframes tooltip-in {
+  from { opacity: 0; transform: scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Tooltip bubble exit - shrinks back toward the trigger as it fades. The
+   fade-only pair is the reduced-motion version of both. */
+@keyframes tooltip-out {
+  from { opacity: 1; transform: none; }
+  to { opacity: 0; transform: scale(0.97); }
+}
+
+@keyframes tooltip-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes tooltip-fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+/* Canvas check-verdict pill entrance — `motion-safe:animate-check-pill-in` on
+   each WorkflowCheckMessages pill; staggered per pill via animation-delay. */
+@keyframes check-pill-in {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Home review panel "Your turn" section entrance and the pill dot's ping. */
+@keyframes your-turn-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes your-turn-ping {
+  0% { opacity: 0.6; transform: scale(1); }
+  60%, 100% { opacity: 0; transform: scale(3); }
+}
+
+/* Workflow connector comet: travels the wire (paths are pathLength=1000) over
+   the first 70% of the cycle, then rests out of sight. Each layer starts with its
+   dash just before the wire and ends just past it; `--comet-shift` holds every
+   layer's head on the comet's head (see `edge-comet.tsx`). */
+@keyframes edge-comet {
+  0% { stroke-dashoffset: var(--comet-dash); }
+  70%, 100% { stroke-dashoffset: calc(-1000px - var(--comet-shift)); }
+}
+
+@keyframes menu-in {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes menu-out {
+  from { opacity: 1; transform: none; }
+  to { opacity: 0; transform: scale(0.98); }
+}
+
+/* Modal entrance and exit - `motion-safe:data-[state=*]:animate-modal-*` on the Modal
+   organism's panel. Radix holds the panel mounted until modal-out ends. */
+@keyframes modal-in {
+  from { opacity: 0; transform: scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes modal-out {
+  from { opacity: 1; transform: none; }
+  to { opacity: 0; transform: scale(0.97); }
+}
+
+/* The Modal scrim both ways, and the panel under prefers-reduced-motion. */
+@keyframes modal-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes modal-fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+/* Skeleton loading pulse - `motion-safe:` on the Skeleton atom
+   (ui/atoms/skeleton.tsx), so reduced motion leaves the block still. */
+@keyframes skeleton-pulse {
+  50% { opacity: 0.5; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .um-reveal,
+  .um-toast {
+    animation: none;
+  }
+}
+
+/* ============================================================
+   Toast stack — ~/components/ui/organisms/toaster.tsx
+
+   Transitions rather than keyframes, deliberately: toasts arrive in bursts,
+   and a keyframe re-triggered mid-flight restarts from zero instead of
+   retargeting from wherever the element currently is.
+
+   The transform is composed here from three custom properties so React and
+   the drag handler can own different halves without fighting over one
+   declaration: React writes --toast-y / --toast-scale on every render, and
+   the pointer handler writes --toast-swipe imperatively during a drag (then
+   removes it, falling back to the 0px default below).
+   ============================================================ */
+[data-echo-toast] {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  transform: translateY(calc(var(--toast-y, 0px) + var(--toast-swipe, 0px)))
+    scale(var(--toast-scale, 1));
+  transition:
+    transform var(--duration-slow) var(--ease-out),
+    opacity var(--duration-slow) var(--ease-out),
+    /* The one non-compositor property here. Collapsed toasts are clamped to
+       the front toast's height, so expanding has to grow them; snapping
+       instead pops the content. Capped at three visible toasts. */
+    height var(--duration-slow) var(--ease-out);
+}
+
+/* A drag must track the pointer exactly, so nothing interpolates under it. */
+[data-echo-toast][data-swiping="true"] {
+  transition: none;
+}
+
+/* Bridges the gap up to the toast in front while the stack is expanded. Without
+   it the pointer falls through between toasts, collapsing the stack and
+   resuming every dismiss timer while the user is still reading. */
+[data-echo-toast]::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 100%;
+  height: var(--toast-gap-fill, 0px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* Gentler, not none: the fade still explains that something arrived, but
+     nothing travels across the screen. */
+  [data-echo-toast] {
+    transition: opacity var(--duration-base) var(--ease-out);
+  }
+}
+
+/* ============================================================
+   Dataroom citation deep-link highlight (chat → preview)
+   Applied imperatively in dataroom-preview-overlay.tsx via
+   <mark class="dataroom-citation-highlight">.
+   ============================================================ */
+@keyframes dataroom-citation-highlight-pulse {
+  0%,
+  35% {
+    background-color: var(--accent-yellow-tint);
+    box-shadow: inset 0 0 0 0.5px color-mix(in srgb, var(--accent-yellow) 55%, transparent);
+  }
+  100% {
+    background-color: transparent;
+    box-shadow: none;
+  }
+}
+
+mark.dataroom-citation-highlight {
+  color: inherit;
+  padding: 0 1px;
+  border-radius: 2px;
+  background-color: var(--accent-yellow-tint);
+  animation: dataroom-citation-highlight-pulse 2.4s var(--ease-out) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  mark.dataroom-citation-highlight {
+    animation: none;
+    background-color: var(--accent-yellow-tint);
+    box-shadow: inset 0 0 0 0.5px color-mix(in srgb, var(--accent-yellow) 55%, transparent);
+  }
+}
+
+/* Chat nav rail (vertical chat nav). Tick geometry is driven by CSS custom
+   properties so the pointer-proximity rAF loop in chat-nav-rail.tsx can write
+   per-frame values without React renders. data-live suppresses transitions
+   while the loop owns the values; the loop's own temporal lerp supplies the
+   smoothing there. */
+.chat-nav-slot {
+  height: calc(var(--rail-pitch, 8) * 1px);
+}
+.chat-nav-tick {
+  /* Rest geometry comes from chat-nav-rail-core.ts constants, published on the
+     nav as --tick-*-rest/--tick-len-active; the numeric fallbacks only cover
+     the frame before the component mounts. Tune sizes in the core module. */
+  width: calc(var(--tick-len, var(--tick-len-rest, 10)) * 1px);
+  height: calc(var(--tick-thick, var(--tick-thick-rest, 2)) * 1px);
+  /* Centre on the slot; the fisheye is pure thickness/length/colour growth. */
+  transform: translateY(-50%);
+  /* Colour ramp: disabled at rest -> secondary at full mix (the active tick
+     pins there; a hovered tick peaks there too). The mix rides the tight
+     length bell, so colour stays concentrated on the hovered tick. */
+  background-color: color-mix(
+    in oklab,
+    var(--text-secondary) calc(var(--tick-mix, 0) * 100%),
+    var(--text-disabled)
+  );
+  transition:
+    width var(--duration-base) var(--ease-standard),
+    height var(--duration-base) var(--ease-standard),
+    background-color var(--duration-fast) var(--ease-out);
+}
+.chat-nav-slot[data-active="true"] .chat-nav-tick {
+  --tick-len: var(--tick-len-active, 14);
+  --tick-mix: 1;
+}
+.chat-nav-rail[data-live="true"] .chat-nav-tick {
+  transition: none;
+}
+.chat-nav-card {
+  animation: chat-nav-card-in var(--duration-fast) var(--ease-out) both;
+}
+@keyframes chat-nav-card-in {
+  from {
+    opacity: 0;
+    transform: translateX(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .chat-nav-tick {
+    transition: none;
+  }
+  .chat-nav-card {
+    animation: chat-nav-card-fade var(--duration-fast) linear both;
+  }
+  @keyframes chat-nav-card-fade {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}
+/* Home sections rise in on mount. `home-rise` on each zone; the route sets
+   --home-rise-index per rendered zone so they cascade 50ms apart. `backwards`
+   only: the end state equals the element's resting style, so nothing lingers
+   in a transform that would create a containing block. */
+.home-rise {
+  animation: home-rise var(--duration-slow) var(--ease-out) backwards;
+  animation-delay: calc(var(--home-rise-index, 0) * 50ms);
+}
+@keyframes home-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-rise {
+    animation: home-rise-fade var(--duration-fast) linear backwards;
+    animation-delay: 0ms;
+  }
+  @keyframes home-rise-fade {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}
+
+/* ============================================================
+   Chat thinking indicator
+   Superseded by the LogomarkEcho-based ThinkingIndicator molecule
+   (~/components/ui/molecules/thinking-indicator).
+   ============================================================ */
+
+/* Optical size for lucide glyphs drawn smaller than the 18-20 unit ink most
+   icons fill, so an icon column reads as one size. Read by MENU_ICON_CLASS
+   (menu.tsx); measured from each glyph's bounding box, and kept within the
+   16px icon slot. */
+svg.lucide-list-x { --icon-optical: 1.1; }
+svg.lucide-user,
+svg.lucide-eye,
+svg.lucide-eye-off,
+svg.lucide-cloud,
+svg.lucide-play { --icon-optical: 1.06; }
+svg.lucide-plug { --icon-optical: 1.05; }

@@ -1,0 +1,78 @@
+@import "../../app/app.css";
+
+/* The harness root is .storybook/embed, so Tailwind's automatic source
+   detection would miss the components; name them explicitly. */
+@source "../../app/components";
+
+html,
+body {
+  margin: 0;
+  background: var(--bg-primary);
+}
+
+/* Card thumbnails. The story lays out on a stage that shrink-wraps it: its
+   natural width, up to a 640px virtual canvas, so a fluid story gets a
+   desktop-like width instead of the card's narrow one. A story that sets its
+   own width (a 900px table) widens the stage past the canvas. The view around
+   the stage is centered on the frame; main.tsx pads it out to the frame and
+   scales it down to fit the card, never up. */
+html.thumb,
+html.thumb body,
+html.thumb #root {
+  height: 100%;
+  overflow: hidden;
+}
+
+html.thumb #root {
+  position: relative;
+}
+
+/* The view is the story's scroll container (`clip` would not make one), so
+   sticky elements rest within it rather than pinning to the frame. Its own
+   size is max-content: positioned at left 50%, it would otherwise shrink to
+   the half of the frame that remains. */
+html.thumb .thumb-view {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max-content;
+  height: max-content;
+  overflow: hidden;
+  transform: translate(-50%, -50%);
+  transform-origin: center;
+}
+
+html.thumb .thumb-stage {
+  width: max-content;
+  max-width: 640px;
+  min-width: min-content;
+}
+
+/* A story anchored to the viewport (main.tsx detects it) uses the frame as its
+   viewport instead of the view. */
+html.thumb .thumb-view.is-viewport {
+  position: static;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  transform: none;
+}
+
+html.thumb .thumb-view.is-viewport > .thumb-stage {
+  width: auto;
+  max-width: none;
+  min-width: 0;
+}
+
+/* Portals (menus, toasts, bulk bars) mount beside #root, outside the scaled
+   story, so a card shows only the story itself. */
+html.thumb body > :not(#root) {
+  display: none !important;
+}
+
+/* A failure, when someone opens the harness URL directly (main.tsx). */
+#embed-error {
+  padding: 16px;
+  font: 14px/1.5 system-ui, sans-serif;
+  color: var(--text-primary);
+}

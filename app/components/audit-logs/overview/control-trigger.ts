@@ -1,0 +1,2 @@
+export const OVERVIEW_TRIGGER =
+  "flex h-8 shrink-0 cursor-pointer items-center gap-1.5 rounded-[10px] border border-solid border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-3 text-small font-medium text-[var(--text-secondary)] transition-colors duration-fast ease-out hover:border-[var(--border-default)] hover:text-[var(--text-primary)] focus-visible:outline-none focus-visible:shadow-[var(--shadow-focus)] data-[state=open]:border-[var(--border-default)] data-[state=open]:text-[var(--text-primary)]";
