@@ -383,7 +383,7 @@ const PREVIEWS: Record<OnboardingStepKey, () => ReactNode> = {
   "build-workflow": WorkflowPreview,
 };
 
-/** The stage for one step; home-header supplies the window around it. */
+/** The picture on one setup card: real components arranged to show the step. `HomeHeader` draws the window around it. */
 export default function SetupStepPreviewStage({ step }: { step: OnboardingStepKey }) {
   const Preview = PREVIEWS[step];
   return <Preview />;

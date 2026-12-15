@@ -5,6 +5,7 @@ import { createRoot } from "react-dom/client";
 
 import preview from "../preview";
 import { errorPanel, isBenignError } from "./errors";
+import { holdFocusUntilInteraction, makeInert } from "./focus";
 import { isParentMessage, moduleKey, parseEmbedQuery, type ChildMessage, type Theme } from "./protocol";
 import "./embed.css";
 
@@ -73,7 +74,12 @@ async function main() {
   if (!annotations) return fail(`${query.file} has no story named ${query.story}.`);
 
   const thumb = query.mode === "thumb";
-  if (thumb) document.documentElement.classList.add("thumb");
+  if (thumb) {
+    document.documentElement.classList.add("thumb");
+    makeInert(document);
+  } else {
+    holdFocusUntilInteraction(window);
+  }
 
   let theme: Theme = query.theme;
   // Bumped on every render and used as `Boundary`'s key, so a theme switch

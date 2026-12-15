@@ -106,3 +106,23 @@ export const STORY_CONNECTORS: DataroomConnector[] = [
     lastSyncedAt: "2026-10-01T08:00:00Z",
   },
 ];
+
+export const STORY_RAG_CONFIG = {
+  settings: {
+    chunking_method: "token" as const,
+    target_tokens: 512,
+    overlap_tokens: 64,
+    embedding_provider: "openai",
+    embedding_model: "text-embedding-3-small",
+  },
+};
+
+export const STORY_EMBEDDING_MODELS = [
+  { id: "text-embedding-3-small", label: "text-embedding-3-small", provider: "openai" },
+  { id: "text-embedding-3-large", label: "text-embedding-3-large", provider: "openai" },
+  { id: "embed-v4.0", label: "embed-v4.0", provider: "cohere" },
+];
+
+/** A one-page contract as a PDF, for the components that render a PDF with pdf.js. */
+export const STORY_PDF_URL =
+  "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSAvQ29udGVudHMgNCAwIFIgL1Jlc291cmNlcyA8PCAvRm9udCA8PCAvRjEgNSAwIFIgPj4gPj4gPj4KZW5kb2JqCjQgMCBvYmoKPDwgL0xlbmd0aCAyMTQgPj4Kc3RyZWFtCkJUIC9GMSAyMCBUZiA3MiA3MDAgVGQgKE1hc3RlciBzZXJ2aWNlcyBhZ3JlZW1lbnQpIFRqIEVUCkJUIC9GMSAxMSBUZiA3MiA2NjAgVGQgKDEuIFRlcm0uIFRoaXMgYWdyZWVtZW50IHJ1bnMgZm9yIHR3ZWx2ZSBtb250aHMuKSBUaiBFVApCVCAvRjEgMTEgVGYgNzIgNjQwIFRkICgyLiBGZWVzLiBGZWVzIGFyZSBpbnZvaWNlZCBtb250aGx5IGluIGFycmVhcnMuKSBUaiBFVAplbmRzdHJlYW0KZW5kb2JqCjUgMCBvYmoKPDwgL1R5cGUgL0ZvbnQgL1N1YnR5cGUgL1R5cGUxIC9CYXNlRm9udCAvSGVsdmV0aWNhID4+CmVuZG9iagp4cmVmCjAgNgowMDAwMDAwMDAwIDY1NTM1IGYgCjAwMDAwMDAwMDkgMDAwMDAgbiAKMDAwMDAwMDA1OCAwMDAwMCBuIAowMDAwMDAwMTE1IDAwMDAwIG4gCjAwMDAwMDAyNDEgMDAwMDAgbiAKMDAwMDAwMDUwNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDYgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjU3NQolJUVPRgo=";

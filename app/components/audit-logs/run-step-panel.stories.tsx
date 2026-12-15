@@ -52,9 +52,6 @@ const meta = {
   title: "Features/Logs/RunStepPanel",
   component: RunStepPanel,
   decorators: [withHost],
-  // The panel is a modal sheet that opens on mount and takes focus, which in
-  // the docs would pull the page to the frame, so the docs leave it out.
-  tags: ["!docs"],
   parameters: {
     layout: "fullscreen",
     router: { initialEntries: ["/audit-logs/workflows/run/run-1"] },
@@ -77,6 +74,7 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
+/** An agent step: its status, what went in and came out, and links to edit its node and agent. */
 export const AgentStep: Story = {
   args: {
     step: step(),
@@ -87,6 +85,7 @@ export const AgentStep: Story = {
   },
 };
 
+/** The first step, with nothing before it to step back to. */
 export const FirstStep: Story = {
   args: {
     step: step(),
@@ -95,6 +94,7 @@ export const FirstStep: Story = {
   },
 };
 
+/** An approval step: who decided, what they chose, and their comment. */
 export const Checkpoint: Story = {
   args: {
     step: step({
@@ -119,6 +119,7 @@ export const Checkpoint: Story = {
   },
 };
 
+/** A step that ran on a second attempt: the tool calls it made, and the attempt that failed. */
 export const WithToolCalls: Story = {
   args: {
     step: step({ attempt: 2 }),
@@ -173,6 +174,7 @@ export const WithToolCalls: Story = {
   },
 };
 
+/** A step that failed on its last attempt, with the error. */
 export const Failed: Story = {
   args: {
     step: step({
@@ -186,6 +188,7 @@ export const Failed: Story = {
   },
 };
 
+/** For a reader who cannot edit the workflow: the inputs and outputs stay hidden. */
 export const Redacted: Story = {
   args: { canWrite: false, step: step({ inputData: null, outputData: null }) },
 };

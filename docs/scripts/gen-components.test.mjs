@@ -32,7 +32,8 @@ test("generates the library from the real app", { timeout: 300_000 }, async () =
   const index = JSON.parse(readFileSync(path.join(outDir, "index.json"), "utf8"));
   assert.equal(index.components.length, data.components.length, "every page has a card");
   assert.ok(index.tags.length > 1, "Design system plus product tags");
-  assert.ok(index.components.some((c) => c.thumbnail) && index.components.some((c) => !c.thumbnail));
+  const bare = index.components.filter((c) => !c.thumbnail).map((c) => c.slug);
+  assert.deepEqual(bare, [], "every component has a docs-visible story for its card");
 
   // Most of the app's icons come in through `import * as Lucide`.
   const icons = JSON.parse(readFileSync(path.join(outDir, "icons.json"), "utf8")).icons;

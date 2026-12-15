@@ -1,42 +1,8 @@
 import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import type { AgentDraft, AgentVersion } from "./agent-builder-shell";
 import { AgentVersionRail } from "./agent-version-rail";
-
-const VERSIONS: AgentVersion[] = [
-  { id: "v4", n: 4, group: "This week", date: "Sep 24", author: "Jordan Reyes", current: true },
-  { id: "v3", n: 3, group: "This week", date: "Sep 21", author: "Jordan Reyes" },
-  { id: "v2", n: 2, group: "Earlier", date: "Aug 30", author: "Priya Shah" },
-  { id: "v1", n: 1, group: "Earlier", date: "Aug 12", author: "Priya Shah" },
-];
-
-const DRAFTS: AgentDraft[] = [
-  {
-    id: "d1",
-    name: "Tighter indemnity prompt",
-    basedOnVersion: 4,
-    editedLabel: "edited 2h ago",
-    visibility: "personal",
-    mine: true,
-  },
-  {
-    id: "d2",
-    name: "Add EU clause library",
-    basedOnVersion: 3,
-    editedLabel: "edited yesterday",
-    visibility: "team",
-    mine: false,
-  },
-  {
-    id: "d3",
-    name: "Rewrite for procurement",
-    basedOnVersion: 3,
-    editedLabel: "edited 3d ago",
-    visibility: "org",
-    mine: false,
-  },
-];
+import { STORY_DRAFTS as DRAFTS, STORY_VERSIONS as VERSIONS } from "./agent-version-story-fixtures";
 
 const meta = {
   title: "Features/Agent/AgentVersionRail",

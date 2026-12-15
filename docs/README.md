@@ -47,9 +47,11 @@ Every page under `/components/` except the Overview and Foundations is built fro
 - Examples are the component's Storybook stories.
   A story's JSDoc becomes the paragraph above its example; tag a story `!docs` to keep it out of the docs.
 - A menu, select, dialog, or other popover renders outside the frame the preview measures, so a story a reader can open one in needs `parameters: { docs: { story: { height: 264 } } }`, set to where the open popover ends plus 24 pixels.
-- Keep a story that opens a popover on mount out of the docs with `!docs`: it pulls the reader's focus into its preview, and a menu closes again as soon as the preview loses focus.
+- Keep a story that opens a popover on mount out of the docs with `!docs`: a menu closes again as soon as the preview loses focus.
   Show the closed trigger with a height instead, so the reader opens it.
+- A preview takes no focus until the reader clicks or types in it, and an Overview card never does, so a story that moves focus on mount (a sheet, a dialog, an autofocused field) can stay in the docs.
 - An Overview card previews the component's first docs-visible story, so put the example that best represents the component first.
+  Every component needs one: the generator's test fails on a component without a card preview.
 - Every component is tagged with the product page it belongs to (from its folder, through `content/components/areas.json`), or "Design system" for the shared `ui/` components.
 - `@internal` on a component's JSDoc keeps it off the site.
   `"exclude": true` in `content/components/areas.json` does the same for a whole product area.
